@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --background-start: #1e1b4b;
+  --background-end: #312e81;
+  --card-bg: rgba(255, 255, 255, 0.1);
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --secondary: #8b5cf6;
+  --accent: #06b6d4;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --success: #8b5cf6;
+}
+
+@theme inline {
+  --color-background: var(--background-start);
+  --color-foreground: var(--text-primary);
+  --font-heading: var(--font-nunito);
+  --font-body: var(--font-nunito);
+}
+
+body {
+  background: linear-gradient(135deg, var(--background-start) 0%, var(--background-end) 100%);
+  color: var(--text-primary);
+  font-family: var(--font-body), 'Nunito', sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), 'Nunito', sans-serif;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes spin-wheel {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinning {
+  animation: spin-wheel 0.1s linear infinite;
+}
